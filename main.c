@@ -9,24 +9,11 @@ int main() {
     srand(time(NULL));
     struct matrix *img_data;
     img_data = training();
-    // matrix_print(img_data);
-    // for(int i = 140;i<300; i++){
-    //     printf("\n");
-    //     printf("Index %d = %.2f\n", i, img_data->data[i]);
-    // }
-    // printf("\n","\n");
-    // printf("%.2f",img_data->data[156]);
     layer* input =nn_layer_dense_init(784,10);
-    nn_forward_press(img_data,input,activation_sigmoid);
-    // for (int i = 0;i <10; i++){
-    //     printf("%.5f",input->output->data[i]);
-    //     printf("\n");
-    // }
-    matrix_errorfunction(input->output,5);
-    
+    nn_forward_press(img_data, input, activation_leaky_ReLu);
 
-    // nn_layer_dense_init()
+// Calculate the total error compared to the target '5'
+    float total_error = matrix_errorfunction(input->output, 5);
+
+    printf("Total Network Error for target 5: %f\n", total_error);
 }
-
-// mechanism, so we start and randomise right which is covered in dense_init
-// then we do 

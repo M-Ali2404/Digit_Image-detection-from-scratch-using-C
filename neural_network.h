@@ -11,6 +11,7 @@ float loss_square(float x); // squares the value resulting in a positive value
 float activation_ReLu(float x); // if x is below 0, it becomes 0
 float activation_leaky_ReLu(float x);
 float matrix_errorfunction(struct matrix*m, int target);
+float matrix_output_argmax(struct matrix*m);
 typedef struct {
     struct matrix* weights; 
     struct matrix* bias;

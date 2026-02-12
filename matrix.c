@@ -73,7 +73,7 @@ struct matrix* matrix_dot(struct matrix *m, struct matrix *n, struct matrix *res
             for (int k = 0; k < m->column; k++) {
                 sum += m->data[i * m->column + k] * n->data[k * n->column + j];
             }
-            sum = res->data[i * res->column + j];
+            res->data[i * res->column + j] = sum;
         }
         
     }
@@ -84,3 +84,11 @@ void matrix_apply(struct matrix*m, float (*func)(float)){
          m->data[i] = func(m->data[i]);
     }
 }
+
+// void matrix_one_hot(struct matrix* m, int target,int expected,int i;) {
+//     if(i == target) {
+//             expected = 1.0f; 
+//         } else {
+//             expected = 0.0f;
+//         }
+// }

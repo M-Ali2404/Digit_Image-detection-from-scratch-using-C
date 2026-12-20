@@ -2,7 +2,7 @@
 #include "neural_network.h"
 #include <stdlib.h>
 #include <stdio.h>
-#include "datasetloader.h"
+
 
 struct matrix* nn_forward_press(struct matrix *input, layer *l,float (*func)(float)){ // 
    dense* d = (dense*)l->param; 

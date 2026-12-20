@@ -16,7 +16,8 @@
 //             m->data[index] = m->[data]*m->[data];
 //     }
 // }
-// void matrix_errorfunction(struct matrix*m, int target){ // will not be used yet
+// void matrix_errorfunction(struct matrix*m, int target){ // will not be used
+// yet
 //     for(int i = 0;i<m->row;i++){
 //         for(int j= 0;j<m->column;j++){ //row major
 //             int index = (i * m->column) + j;

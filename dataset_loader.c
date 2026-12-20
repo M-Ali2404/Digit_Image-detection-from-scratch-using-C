@@ -18,6 +18,7 @@ struct matrix * load_train_images(){
     FILE *trainInp = fopen("dataset/train-images.idx3-ubyte", "rb"); // opens the files and reads binary 
     if (trainInp == NULL){ // edge case in case nothing is there 
         printf("empty training input");
+        free(train); // free used memory 
         return 0;
     }
     else{
@@ -33,10 +34,11 @@ struct matrix * load_train_images(){
     }
 }
 struct matrix * load_train_labels(){
-    unsigned char *train = malloc(sizeof(char)*TOTAL_PIXELS);
+    unsigned char *train = malloc(sizeof(char)*TOTAL_IMAGES);
     FILE *trainInp = fopen("dataset/train-labels.idx1-ubyte", "rb");
     if (trainInp == NULL){
         printf("empty training input");
+        free(train); // free used memory 
         return 0;
     }
     else{ 

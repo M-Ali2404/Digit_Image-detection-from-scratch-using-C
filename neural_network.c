@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct matrix *nn_forward_press(struct matrix *input, layer *l,
+struct matrix *nn_forward_pass(struct matrix *input, layer *l,
                                 float (*func)(float)) { //
   dense *d = (dense *)l->param;
   matrix_dot(input, d->weights, l->output);
@@ -12,8 +12,8 @@ struct matrix *nn_forward_press(struct matrix *input, layer *l,
                func); // allows us to pick which activation function we want
   return l->output;
 }
-
-layer *nn_layer_dense_init(int input, int output) { //
+ 
+layer *nn_layer_dense_init(int input, int output) { // for now I will do just a basic dense but leaving room for improvement 
   layer *l = malloc(sizeof(layer));                 //
   dense *p = malloc(sizeof(dense));                 //
   p->weights = matrix_new(input, output);           //
@@ -71,7 +71,7 @@ float matrix_errorfunction(
   // printf(mse / m->total);
   return mse / m->total;
 }
-float derivative_matrix_errorfunction(struct matrix *m, int target) { //
+float derivative_matrix_errorfunction(struct matrix *m, int target) { // MSE derivative 
   float mse = 0;
   for (int i = 0; i < m->total; i++) {
     float val = m->data[i];
@@ -104,14 +104,14 @@ float derivative_sigmoid(float x) {
   // return output;
   return x * (1.0f - x);
 }
-void backpress(struct matrix *input, layer *l,
+void nn_backprop(struct matrix *input, layer *l,
                          float (*deriv_func)(float), int target) {
   dense *d = (dense *)l->param;
   float learning_rate = 0.01f;
   for (int i = 0; i < 10; i++) {
     float predicted_guess = l->output->data[i];
     float expected = 0.0f;
-    if (i == target) {
+    if (i == target) {  // one hot encoding 
       expected = 1.0f;
     }
     float delta = (predicted_guess - expected) * deriv_func(predicted_guess);

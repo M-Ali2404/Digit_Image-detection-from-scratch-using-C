@@ -27,10 +27,13 @@ typedef struct {
   void *param;
 } layer;
 
-void backpress(struct matrix *input, layer *l, float (*deriv_func)(float), int target);
+void nn_backprop(struct matrix *input, layer *l, float (*deriv_func)(float), int target);
 
 layer *nn_layer_dense_init(int input, int output);
 struct matrix *nn_forward_press(struct matrix *input, layer *l,
                                 float (*func)(float));
 void layer_print(layer *l);
+float derivative_ReLu(float x);
+float derivative_leaky_ReLu(float x) ;
+float derivative_sigmoid(float x);
 #endif

@@ -13,3 +13,11 @@ critique pointed out some errors like a not freeing on the edge case check, not 
 I forgot the update the name of a define, this lead to me allocating much much more than needed. fixed
 
 next goal -> training loop
+
+
+22/12/16
+
+Done training loops 
+some bug fixes here and there and revisions 
+
+next testing the training 

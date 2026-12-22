@@ -33,6 +33,7 @@ static void test_labels_size(void) {
   }
 }
 
+
 int main() {
   test_images_shape();
   test_images_size();

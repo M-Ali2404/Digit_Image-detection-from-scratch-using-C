@@ -53,5 +53,7 @@ struct matrix * load_train_labels(){
         return m; // Hand the matrix over to main
     }
 }
+
+
 // current progress are able to read the pixel value from these images now we just need 
 //to transform them intro a matrix, I did this earlier so it should be fine

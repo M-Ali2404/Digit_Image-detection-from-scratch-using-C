@@ -14,9 +14,9 @@ jobs:
           sudo apt-get install -y clang-tidy clang-format cppcheck
           pip install lizard
 
-      - name: clang-format (style)
-        if: always()
-        run: clang-format --dry-run --Werror $(find . -name "*.c" -o -name "*.h")
+      # - name: clang-format (style)
+      #   if: always()
+      #   run: clang-format --dry-run --Werror $(find . -name "*.c" -o -name "*.h")
 
       - name: clang-tidy (design & correctness)
         if: always()

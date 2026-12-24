@@ -58,8 +58,8 @@ struct matrix *matrix_multiplication(
         *n) { // Matrix multiplication general purpose, different to matrix_dot
   if (m->column != n->row) { // the first matrix columns must be the same as the
                              // the seconds row
-    printf("multiplication error, dimensions are off");
-    return 0;
+    printf("MATRIX_MULTIPLICATION ERROR: %d, %d\n", m->column, n->row);
+    exit(1);
   }
   struct matrix *result = matrix_new(m->row, n->column);
   for (int i = 0; i < m->row; i++) {
@@ -77,8 +77,8 @@ struct matrix *matrix_dot(
     struct matrix *m, struct matrix *n,
     struct matrix *res) { // different from mult, this writes to the buffer
   if (m->column != n->row) {
-    printf("multiplication error, dimensions are off");
-    return 0;
+    printf("MATRIX_DOT ERROR: %d, %d\n", m->column, n->row);
+    exit(1);
   }
   for (int i = 0; i < m->row; i++) {
     for (int j = 0; j < n->column; j++) {
@@ -96,11 +96,3 @@ void matrix_apply(struct matrix *m, float (*func)(float)) {
     m->data[i] = func(m->data[i]);
   }
 }
-
-// void matrix_one_hot(struct matrix* m, int target,int expected,int i;) {
-//     if(i == target) {
-//             expected = 1.0f;
-//         } else {
-//             expected = 0.0f;
-//         }
-// }

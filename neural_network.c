@@ -2,7 +2,8 @@
 #include "matrix.h"
 #include <stdio.h>
 #include <stdlib.h>
-
+#include <math.h>
+#include <stdbool.h>
 struct matrix *nn_forward_pass(struct matrix *input, layer *l,
                                 float (*func)(float)) { //
   dense *d = (dense *)l->param;
@@ -30,13 +31,6 @@ float loss_square(float x) {
   float output = x * x;
   return output;
 }
-// float cost_binary_cross_entropy(){
-//     return;
-// }
-// float activation_error_functions(float guess, float target){
-//     float diff = (target - guess)*(target - guess);
-//     return diff;
-// }
 float activation_ReLu(float x) {
   if (x < 0) {
     x = 0.0;
@@ -105,16 +99,22 @@ float derivative_sigmoid(float x) {
   return x * (1.0f - x);
 }
 void nn_backprop(struct matrix *input, layer *l,
-                         float (*deriv_func)(float), int target) {
+                         float (*deriv_func)(float), int target,bool use_BCE,float learning_rate) {
   dense *d = (dense *)l->param;
-  float learning_rate = 0.01f;
+  float delta;
   for (int i = 0; i < 10; i++) {
     float predicted_guess = l->output->data[i];
     float expected = 0.0f;
     if (i == target) {  // one hot encoding 
       expected = 1.0f;
     }
-    float delta = (predicted_guess - expected) * deriv_func(predicted_guess);
+
+    if (use_BCE == true){
+      delta = predicted_guess - expected;
+    }
+    else{ 
+      delta = (predicted_guess - expected) * deriv_func(predicted_guess);
+    }
     for (int j = 0; j < 784; j++) {
       int weight_idx = j * 10 + i;
       float pixel_value = input->data[j];

@@ -1,9 +1,9 @@
 #ifndef NEURAL_NETWORK
 #define NEURAL_NETWORK
 #include "matrix.h"
+#include <stdbool.h>
 
 
-float cost_binary_cross_entropy(); //  <----- Implement this soon
 
 float activation_sigmoid(
     float x); // Sigmoid activation function to squeeze numbers between 0 and 1
@@ -27,10 +27,10 @@ typedef struct {
   void *param;
 } layer;
 
-void nn_backprop(struct matrix *input, layer *l, float (*deriv_func)(float), int target);
+void nn_backprop(struct matrix *input, layer *l, float (*deriv_func)(float), int target,bool use_BCE,float learning_rate);
 
 layer *nn_layer_dense_init(int input, int output);
-struct matrix *nn_forward_press(struct matrix *input, layer *l,
+struct matrix *nn_forward_pass(struct matrix *input, layer *l,
                                 float (*func)(float));
 void layer_print(layer *l);
 float derivative_ReLu(float x);

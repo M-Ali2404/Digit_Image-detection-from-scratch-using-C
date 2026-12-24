@@ -1,0 +1,1 @@
+float train(int run,float(*activation)(float),float(*derivative_activation)(float),unsigned int seed,bool use_BCE,float learning_rate);

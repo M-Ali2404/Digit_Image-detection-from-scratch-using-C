@@ -13,9 +13,9 @@ unsigned char buffer[784];
 
 
 
-struct matrix * load_train_images(){
-    unsigned char *train = malloc(sizeof(char)*TOTAL_PIXELS);
-    FILE *trainInp = fopen("dataset/train-images.idx3-ubyte", "rb"); // opens the files and reads binary 
+struct matrix * load_images(const char* filename,int total_images, int total_pixels){
+    unsigned char *train = malloc(sizeof(char)*total_pixels);
+    FILE *trainInp = fopen(filename, "rb"); // opens the files and reads binary 
     if (trainInp == NULL){ // edge case in case nothing is there 
         printf("empty training input");
         free(train); // free used memory 
@@ -23,9 +23,9 @@ struct matrix * load_train_images(){
     }
     else{
         fseek(trainInp, 16, SEEK_SET); // skip the MNIST header
-        fread(train,1,TOTAL_PIXELS, trainInp); // TOTAL PIXELS is the 60,000 x (28x28) image sizes, flattened so 60k x 784
-        struct matrix *m = matrix_new(TOTAL_IMAGES,SINGLE_IMAGE); //single image is 784
-        for (int i = 0; i<TOTAL_PIXELS; i++){
+        fread(train,1,total_pixels, trainInp); // TOTAL PIXELS is the 60,000 x (28x28) image sizes, flattened so 60k x 784
+        struct matrix *m = matrix_new(total_images,SINGLE_IMAGE); //single image is 784
+        for (int i = 0; i<total_pixels; i++){
             m->data[i] = (float)train[i] / 255.0f; // normalising 
         }
         fclose(trainInp);
@@ -33,9 +33,9 @@ struct matrix * load_train_images(){
         return m; // Hand the matrix over to main
     }
 }
-struct matrix * load_train_labels(){
-    unsigned char *train = malloc(sizeof(char)*TOTAL_IMAGES);
-    FILE *trainInp = fopen("dataset/train-labels.idx1-ubyte", "rb");
+struct matrix * load_labels(const char* filename,int total_images){
+    unsigned char *train = malloc(sizeof(char)*total_images);
+    FILE *trainInp = fopen(filename, "rb");
     if (trainInp == NULL){
         printf("empty training input");
         free(train); // free used memory 
@@ -43,9 +43,9 @@ struct matrix * load_train_labels(){
     }
     else{ 
         fseek(trainInp, 8, SEEK_SET); // skip the mnist header
-        fread(train,1,TOTAL_IMAGES, trainInp);
-        struct matrix *m = matrix_new(TOTAL_IMAGES,1); //60,000 images and 1 output the answer 
-        for (int i = 0; i<TOTAL_IMAGES; i++){
+        fread(train,1,total_images, trainInp);
+        struct matrix *m = matrix_new(total_images,1); //60,000 images and 1 output the answer 
+        for (int i = 0; i<total_images; i++){
             m->data[i] = (float)train[i];
         }
         fclose(trainInp);
@@ -53,7 +53,3 @@ struct matrix * load_train_labels(){
         return m; // Hand the matrix over to main
     }
 }
-
-
-// current progress are able to read the pixel value from these images now we just need 
-//to transform them intro a matrix, I did this earlier so it should be fine

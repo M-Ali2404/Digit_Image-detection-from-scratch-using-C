@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 199309L
 #include "dataset_loader.h"
 #include "matrix.h"
 #include "neural_network.h"

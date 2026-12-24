@@ -1,5 +1,5 @@
-#include "dataset_loader.h"
-#include "matrix.h"
+#include "../dataset_loader.h"
+#include "../matrix.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>

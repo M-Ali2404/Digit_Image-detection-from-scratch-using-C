@@ -48,7 +48,7 @@ I added a BCE loss flag and learning rate as well to the parameters,
 for the BCE loss flat, it works like this.. True when I want binary cross entropy else, False when I want mean squared error. I could turn that into function pointers but for now didnt need more than 2.
 
 I then ran experiments here are the results 
-
+```
 without -O3 compiler flag
 
 leaky ReLu, BCE:    89.11%      | avg train time per run: 2.65s # ReLU BCE rows use a shortcut that's only correct with sigmoid, so they aren't real BCE.
@@ -66,7 +66,7 @@ sigmoid BCE:        91.06%      | avg train time per run: 0.67s
 leaky ReLu, MSE:    91.03%      | avg train time per run: 0.66s
 ReLu MSE:           89.09%      | avg train time per run: 0.67s
 sigmoid MSE:        89.44%      | avg train time per run: 0.71s
-
+```
 
 learning rate was 0.001 5 epochs and 5 runs 
 
